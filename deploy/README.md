@@ -8,7 +8,7 @@ One script sets up everything on a fresh **Ubuntu 24.04** server (2 vCPU and 4 G
 - A backup every day at 2:30 AM India time, kept for 14 days
 - A firewall that leaves only SSH, HTTP and HTTPS open
 
-Use a server that does nothing else: the script replaces Caddy's settings and turns the firewall on.
+**Only for an empty server.** The script replaces Caddy's settings and turns the firewall on, so it refuses to start where another project is already running.
 
 ## Before you start
 

@@ -16,6 +16,17 @@ SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 . /etc/os-release
 [[ "$ID" == ubuntu ]] || { echo "This script is written for Ubuntu 24.04." >&2; exit 1; }
 
+# This script takes over the web server and firewall, so it must never touch a server that runs something else.
+if [[ ! -f /etc/systemd/system/vibes-api.service ]]; then
+  busy="$(ss -ltnH '( sport = :80 or sport = :443 or sport = :3001 or sport = :4000 or sport = :5432 )')"
+  if [[ -n "$busy" ]]; then
+    echo "Stopped, and nothing was changed: this server already runs something on a port this script needs." >&2
+    echo "$busy" >&2
+    echo "This script is only for an empty server. Installing it here could break the other project." >&2
+    exit 1
+  fi
+fi
+
 say() { printf '\n== %s\n' "$*"; }
 as_vibes() { runuser -u vibes -- env HOME=/var/lib/vibes NEXT_TELEMETRY_DISABLED=1 "$@"; }
 
