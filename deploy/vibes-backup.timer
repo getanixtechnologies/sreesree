@@ -1,0 +1,10 @@
+[Unit]
+Description=Back up the Vibes 2.0 database every day at 2:30 AM India time
+
+[Timer]
+OnCalendar=*-*-* 02:30:00 Asia/Kolkata
+# If the server was off at that time, back up as soon as it is on again
+Persistent=true
+
+[Install]
+WantedBy=timers.target

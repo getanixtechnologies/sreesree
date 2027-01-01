@@ -1,0 +1,21 @@
+# HTTPS certificates are fetched and renewed automatically. setup.sh fills in the address.
+DOMAIN_GOES_HERE {
+	encode zstd gzip
+
+	# The API and admin panel (Node.js). Caddy passes on each visitor's real address.
+	@api path /api/* /admin /admin/*
+	handle @api {
+		reverse_proxy 127.0.0.1:4000
+	}
+
+	# Everything else is the public site (Next.js)
+	handle {
+		header {
+			Strict-Transport-Security "max-age=31536000"
+			X-Content-Type-Options nosniff
+			X-Frame-Options SAMEORIGIN
+			Referrer-Policy strict-origin-when-cross-origin
+		}
+		reverse_proxy 127.0.0.1:3001
+	}
+}

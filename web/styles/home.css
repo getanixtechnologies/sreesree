@@ -1,0 +1,341 @@
+:where(.home){
+  --ink:#2b0a57; --purple:#4a1085; --pink:#c4126f; --orange:#ee6a16; --marigold:#fbbd1b; --deep:#2b0a57; --cloth:#fff;
+  --display:var(--font-caveat),"Marker Felt","Chalkboard SE",cursive; --body:var(--font-montserrat),"Avenir Next",system-ui,sans-serif;
+  --pad:clamp(20px,5vw,84px);
+  --torn:polygon(0.0% 14px,2.0% 5px,4.2% 14px,6.1% 0px,8.6% 15px,11.2% 6px,12.6% 17px,15.3% 2px,17.7% 19px,19.2% 1px,22.2% 13px,24.2% 6px,25.8% 15px,28.0% 2px,30.2% 19px,32.8% 6px,35.1% 15px,36.5% 4px,39.0% 16px,41.3% 1px,43.2% 15px,45.2% 6px,48.2% 17px,50.3% 0px,52.6% 17px,54.6% 2px,56.9% 17px,58.4% 3px,61.0% 16px,63.0% 1px,65.0% 19px,67.7% 0px,69.1% 18px,72.2% 4px,73.9% 16px,76.3% 1px,78.8% 14px,80.0% 1px,82.7% 16px,84.6% 2px,86.9% 17px,89.0% 4px,91.0% 15px,93.1% 0px,95.9% 15px,98.1% 4px,100.0% 19px,100% 100%,0 100%); /* ragged paper edge */
+}
+:where(.home,.home *){box-sizing:border-box;margin:0}
+html:has(.home){scroll-behavior:smooth}
+.home{font:500 1.0625rem/1.6 var(--body);color:var(--ink);background:var(--cloth);overflow-x:clip}
+:where(.home) h1,:where(.home) h2,:where(.home) h3{font-family:var(--display);font-weight:400;line-height:1.02;text-wrap:balance}
+:where(.home) h2{font-size:clamp(2.6rem,6vw,5rem)}
+:where(.home) a{color:inherit;text-underline-offset:.2em}
+:where(.home) :focus-visible{outline:3px solid var(--orange);outline-offset:4px}
+:where(.home) button,:where(.home) .btn{font:700 1.0625rem/1 var(--body);border:0;border-radius:999px;padding:18px 32px;cursor:pointer;background:var(--pink);color:#fff;text-decoration:none;display:inline-block}
+:where(.home) button:hover,:where(.home) .btn:hover{background:#a30d5b}
+:where(.home) section{padding:clamp(72px,10vw,140px) var(--pad);position:relative}
+:where(.home) section>*{position:relative;z-index:1}
+/* Every page is a sheet of paper torn along its top, lying over the one before */
+:where(.home) .low::before,:where(.home) .five::before,:where(.home) .days::before,:where(.home) .guru::before,:where(.home) .watch::before,:where(.home) .faq::before,:where(.home) .lock::before,:where(.home) .join::before,:where(.home) footer::before{content:"";position:absolute;left:0;right:0;top:-20px;height:21px;background:inherit;clip-path:var(--torn)}
+:where(.home) .route,:where(.home) .reach{margin-top:-20px;clip-path:var(--torn)}
+:where(.home) #petals{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+
+/* Drifting clouds */
+:where(.home) .sky{position:absolute!important;inset:0;z-index:0!important;overflow:hidden;pointer-events:none}
+:where(.home) .sky i{position:absolute;left:var(--l);top:var(--t);width:var(--s);aspect-ratio:2.4;opacity:var(--o,.85);filter:blur(var(--b,14px));animation:home-drift var(--d,50s) ease-in-out infinite alternate;
+  background:radial-gradient(closest-side,#fff 55%,transparent) 0 70%/46% 62% no-repeat,radial-gradient(closest-side,#fff 60%,transparent) 42% 12%/44% 90% no-repeat,radial-gradient(closest-side,#fff 58%,transparent) 88% 60%/48% 70% no-repeat,radial-gradient(closest-side,#fff 60%,transparent) 50% 100%/96% 52% no-repeat}
+@keyframes home-drift{from{transform:translateX(-7vw)}to{transform:translateX(9vw)}}
+
+/* Opening page: the poster's sky, photo and name */
+:where(.home) .hero{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);align-items:center;overflow:hidden;
+  background:radial-gradient(60vw 70vh at 72% 45%,#fff8f0,transparent 72%),radial-gradient(50vw 60vh at 0 100%,#ffe3d3,transparent 75%),radial-gradient(60vw 60vh at 10% 0,#9dc0f8,transparent 75%),linear-gradient(120deg,#c5d2fb,#ead7f7 50%,#fbdcea)}
+:where(.home) .side{--tile:clamp(112px,19svh,176px);position:relative;z-index:1;align-self:start;display:flex;flex-direction:column;align-items:center;padding-right:clamp(16px,2vw,36px)}
+/* The poster takes whatever height the timer leaves */
+:where(.home) .photo{width:min(100%,calc((100svh - var(--tile) - 6svh)*1.19))}
+:where(.home) .photo img{display:block;width:100%;height:auto;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 88%,transparent),linear-gradient(#000 96%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 14%,#000 88%,transparent),linear-gradient(#000 96%,transparent);mask-composite:intersect}
+:where(.home) .words{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;padding:clamp(84px,12svh,110px) 0 clamp(24px,4svh,56px) var(--pad)}
+:where(.home) .logo{position:absolute;top:clamp(12px,2.2svh,22px);left:var(--pad);z-index:3;width:clamp(150px,min(14vw,22svh),215px);height:auto}
+:where(.home) .tag{font:400 clamp(2.9rem,min(6.6vw,13svh),7rem)/.98 var(--display);background:linear-gradient(95deg,#d9540b,#c4126f 60%,#7a1296);-webkit-background-clip:text;background-clip:text;color:transparent;padding:.06em .1em .06em 0;text-wrap:balance}
+:where(.home) .live{font:400 clamp(1.5rem,2.4vw,2.3rem)/1.1 var(--display)}
+:where(.home) .when{margin-top:clamp(12px,2.4svh,26px);font-size:clamp(1.0625rem,1.5vw,1.5rem);font-weight:700;line-height:1.5}
+:where(.home) .clock{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,1vw,18px);width:min(94%,800px);margin-top:1.5svh}
+:where(.home) .clock div{display:grid;justify-items:center;align-content:center;height:var(--tile);padding:0 4px;border-radius:22px;background:#4a1085;color:#fff;font-weight:700;font-size:clamp(.9375rem,1.15vw,1.2rem);line-height:1.2}
+:where(.home) .clock div:nth-child(2){background:#c4126f}:where(.home) .clock div:nth-child(3){background:#c2440a}:where(.home) .clock div:nth-child(4){background:#0b6b80}
+:where(.home) .clock b{display:block;font:400 clamp(3.4rem,min(7vw,12.5svh),7.4rem)/1 var(--display);white-space:nowrap}
+:where(.home) .count{width:calc(100% - 28px);max-width:640px}
+:where(.home) .clock b span{display:inline-grid;overflow:hidden;width:.56em;height:1.1em;line-height:1.1;text-align:center;vertical-align:top}
+:where(.home) .clock b u{grid-area:1/1;text-decoration:none}
+:where(.home) .clock u.in{animation:home-rollin .6s cubic-bezier(.2,.8,.2,1) both}
+:where(.home) .clock u.out{animation:home-rollout .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes home-rollin{from{transform:translateY(100%);opacity:0}}
+@keyframes home-rollout{to{transform:translateY(-100%);opacity:0}}
+/* One thin line of water: the boat rows across and back, a minute each way */
+:where(.home) .tide{position:relative;height:20px;margin-top:clamp(54px,8.4svh,84px)}
+:where(.home) .tide>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+:where(.home) .tide path{vector-effect:non-scaling-stroke}
+:where(.home) .tide .ahead,:where(.home) .tide .rowed{fill:none;stroke:#4a1085;stroke-width:8;stroke-linecap:round}
+:where(.home) .tide .ahead{opacity:.3}
+:where(.home) .tide .rowed{clip-path:inset(-20px calc(100% - var(--p)*100%) -20px -20px);transition:clip-path 1s linear}
+:where(.home) .tide .rower{position:absolute;left:calc(var(--p)*100%);top:calc(var(--y)*1px);width:clamp(118px,10vw,176px);translate:-50% -88%;transition:left 1s linear,top 1s linear,scale .9s ease-in-out}
+:where(.home) .tide.home .rower{scale:-1 1}
+:where(.home) .tide .rower svg{display:block;width:100%;overflow:visible;animation:home-bob 1.8s ease-in-out infinite alternate}
+@keyframes home-bob{from{transform:translateY(-3px) rotate(-3deg)}to{transform:translateY(4px) rotate(3deg)}}
+:where(.home) .foot{display:flex;align-items:center;width:calc(100% - 28px);max-width:640px;margin-top:10px}
+:where(.home) .foot .btn{font-size:clamp(1.0625rem,1.35vw,1.3rem)}
+
+/* Second screen: every worry in the chat drains the battery */
+:where(.home) .low{--left:1;--tape:#ffd22e;display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,110px);padding-block:0;z-index:0;background:#4a1085;color:#fff;transition:background 1.2s}
+:where(.home) .low.half{background:#8a1180}:where(.home) .low.empty{background:#d0107a}
+:where(.home) .meter{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+:where(.home) .pct{font:400 clamp(5rem,min(11.5vw,21svh),12rem)/.95 var(--display);color:var(--tape);white-space:nowrap}
+:where(.home) .cell{position:relative;width:min(100%,560px);height:clamp(56px,9svh,84px);border:6px solid #fff;border-radius:22px;margin:clamp(14px,3svh,30px) 20px clamp(22px,5svh,52px) 0;padding:8px}
+:where(.home) .cell::after{content:"";position:absolute;right:-20px;top:28%;height:44%;width:9px;border-radius:0 7px 7px 0;background:#fff}
+:where(.home) .cell i{display:block;height:100%;width:calc(var(--left)*100%);border-radius:9px;background:#5fe08d;transition:width .9s cubic-bezier(.3,1.3,.5,1),background .9s}
+:where(.home) .half .cell i,:where(.home) .empty .cell i{background:var(--tape)}
+:where(.home) .empty .cell i{animation:home-blink 1.1s ease-in-out infinite alternate}
+@keyframes home-blink{to{opacity:.35}}
+:where(.home) .low h2{font-size:clamp(2.5rem,min(4.7vw,8.6svh),5rem);line-height:1.12}
+:where(.home) .low h2 span,:where(.home) .low h2 em{display:block;font-style:normal}
+:where(.home) .low h2 em{color:var(--tape)}
+.js :where(.home) .low h2 em{opacity:0;transform:scale(.6) rotate(-5deg);transform-origin:0 50%;transition:transform .7s cubic-bezier(.2,1.8,.4,1),opacity .3s}
+.js :where(.home) .low.empty h2 em{opacity:1;transform:none}
+:where(.home) .chat{padding-block:30svh 24svh}
+:where(.home) .tape{--tape:#ffd22e;display:inline-block;padding:20px 58px 22px 50px;background:var(--tape);color:var(--ink);font:400 clamp(2rem,3.6vw,3.4rem)/1 var(--display);rotate:-3deg;clip-path:polygon(0 4%,100% 0,98.500% 14%,100% 27%,98% 41%,100% 52%,98.400% 66%,100% 80%,98.600% 100%,1% 100%,2% 84%,0 70%,1.800% 55%,.3% 40%,2% 25%)}
+:where(.home) .chat ol{list-style:none;padding:0;margin-top:clamp(28px,5svh,48px);display:grid;gap:clamp(22px,5svh,48px)}
+:where(.home) .chat li{display:flex}:where(.home) .chat li:nth-child(even){justify-content:flex-end}
+:where(.home) .msg{position:relative;padding:17px 28px;border-radius:32px 32px 32px 6px;background:#fff;color:var(--ink);font-weight:700;font-size:clamp(1.0625rem,1.5vw,1.45rem);line-height:1.35;transform-origin:0 100%}
+:where(.home) .chat li:nth-child(even) .msg{border-radius:32px 32px 6px 32px;background:#ffe0ee;transform-origin:100% 100%}
+.js :where(.home) .msg{opacity:0;transform:translateY(40px) scale(.4);transition:transform .55s cubic-bezier(.2,1.6,.4,1),opacity .2s}
+.js :where(.home) .on .msg{opacity:1;transform:none}
+/* Three typing dots, then the words */
+.js :where(.home) .on .msg span{animation:home-words .3s .75s both}
+.js :where(.home) .msg::before{content:"";position:absolute;left:28px;top:calc(50% - 5px);width:10px;height:10px;border-radius:50%;color:#8a1180;background:currentColor;box-shadow:17px 0,34px 0;opacity:0}
+.js :where(.home) .on .msg::before{animation:home-dots .75s ease-in-out}
+@keyframes home-words{from{opacity:0}}
+@keyframes home-dots{0%,100%{opacity:1;translate:0 0}50%{opacity:1;translate:0 -5px}}
+:where(.home) .deal{margin-top:clamp(34px,7svh,64px);font-size:clamp(1.25rem,1.9vw,1.8rem);line-height:1.45}
+:where(.home) .deal b{display:block;font:400 clamp(2.2rem,3.7vw,3.6rem)/1.1 var(--display);margin-bottom:6px}
+
+/* One morning. Five vibes. */
+:where(.home) .five{min-height:100svh;display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:24px;padding-block:clamp(24px,5svh,60px) 0;z-index:2}
+:where(.home) .five::before{background:#fff}
+:where(.home) .five h2{font-size:clamp(3.6rem,min(10vw,19svh),12rem);line-height:1.12;color:var(--purple);white-space:nowrap}
+:where(.home) .five .tape{font-size:clamp(1.3rem,2.75vw,3.2rem);margin-top:clamp(18px,4svh,44px);padding:.75em 1.3em .8em 1.2em}
+:where(.home) .five img{display:block;justify-self:end;align-self:end;height:min(98svh,62vw);width:auto;margin-bottom:-64px;filter:drop-shadow(0 5px 9px #2b0a5738);animation:home-jump 2.4s ease-in-out infinite alternate}
+@keyframes home-jump{from{transform:translateY(12px)}to{transform:translateY(-14px)}}
+
+/* A dashed line loops down from the yellow tape and the boat follows it past five things */
+:where(.home) .days{background:#fff3e4;transition:background 1.1s}
+:where(.home) .days[data-at="1"]{background:#d5eafc}:where(.home) .days[data-at="2"]{background:#fddcea}:where(.home) .days[data-at="3"]{background:#e2dbfb}:where(.home) .days[data-at="4"]{background:#ffe9ad}
+:where(.home) .trail{list-style:none;padding:0;margin:0 auto;max-width:1500px;--r:clamp(130px,14vw,210px)}
+:where(.home) .river{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+:where(.home) .river path{fill:none;stroke:var(--purple);stroke-width:6;stroke-linecap:round}
+:where(.home) .river .bed{opacity:.28;stroke-dasharray:15 15}
+:where(.home) .boat{position:absolute;left:0;top:0;width:clamp(110px,12vw,190px);margin:0}
+:where(.home) .boat svg{display:block;width:100%;overflow:visible;animation:home-bob 1.8s ease-in-out infinite alternate}
+:where(.home) .stop{display:grid;grid-template-columns:.55fr var(--r) 1fr;gap:clamp(24px,4vw,68px);align-items:center;position:relative}
+:where(.home) .stop+.stop{margin-top:clamp(64px,7vw,110px)}
+:where(.home) .dot{grid-column:2;grid-row:1;width:var(--r);height:var(--r);display:grid;place-items:center;border-radius:50%;background:#fff;color:var(--pink);box-shadow:0 0 0 10px #fff8}
+:where(.home) .dot svg{width:60%;height:60%;fill:none;stroke:#1f0a40;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+:where(.home) .info{grid-column:3;grid-row:1}
+:where(.home) .stop:nth-child(odd){grid-template-columns:1fr var(--r) .4fr}
+:where(.home) .stop:nth-child(odd) .info{grid-column:1;text-align:right}
+:where(.home) .info h3{font-size:clamp(3rem,5.6vw,5.6rem);color:var(--purple)}
+:where(.home) .info p{margin-top:12px;font-size:clamp(1.125rem,1.6vw,1.6rem);line-height:1.45;text-wrap:balance}
+:where(.home) .more{display:inline-block;margin-top:16px;padding:.75em 1.4em;border-radius:99px;background:var(--pink);color:#fff;font-weight:700;text-decoration:none;font-size:clamp(1.0625rem,1.2vw,1.2rem);line-height:1}
+:where(.home) .more::after{content:"";position:absolute;inset:0} /* the circle and the words open the page too */
+:where(.home) .link:hover .more{background:#a30d5b}
+:where(.home) .link .dot{transition:scale .4s cubic-bezier(.2,1.6,.4,1)}:where(.home) .link:hover .dot{scale:1.07}
+.js :where(.home) .dot svg{transform:scale(0) rotate(-90deg);transition:transform .8s cubic-bezier(.2,1.6,.4,1)}
+.js :where(.home) .stop.on .dot svg{transform:none}
+.js :where(.home) .info{opacity:0;transform:translateY(50px) scale(.9);transition:opacity .5s,transform .8s cubic-bezier(.2,1.5,.4,1)}
+.js :where(.home) .stop.on .info{opacity:1;transform:none}
+:where(.home) .info{position:static}
+
+/* Gurudev */
+:where(.home) .guru{min-height:100svh;display:grid;grid-template-columns:min(40vw,74svh) 1fr;align-items:center;gap:clamp(32px,6vw,110px);background:#ffe8d3}
+:where(.home) .guru>img{display:block;width:100%;height:auto;border-radius:7%}
+:where(.home) .guru h2{font-size:clamp(3.2rem,min(7.4vw,14svh),8rem);color:var(--purple)}
+:where(.home) .guru .who{margin-top:clamp(12px,2.4svh,24px);font-size:clamp(1.125rem,1.7vw,1.6rem);line-height:1.45}
+:where(.home) .guru .who b{display:block;font-size:1.15em}
+:where(.home) .guru dl{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:clamp(10px,2.4svh,24px) clamp(18px,2.6vw,44px);margin:clamp(20px,4.4svh,48px) 0 0}
+:where(.home) .guru dt{font:400 clamp(2.6rem,min(4.6vw,9svh),5rem)/1.05 var(--display);color:var(--pink);white-space:nowrap}
+:where(.home) .guru dd{margin:0;font-size:clamp(1.0625rem,1.45vw,1.4rem);font-weight:600;line-height:1.4;text-wrap:balance}
+
+/* They pulled up: a dotted route through the cities */
+:where(.home) .route{z-index:1;overflow:hidden;padding-top:clamp(90px,11vw,150px);background:radial-gradient(60vw 50vh at 12% 8%,#9dc0f8,transparent 75%),radial-gradient(50vw 60vh at 90% 60%,#fff3ea,transparent 75%),linear-gradient(130deg,#c5d2fb,#ead7f7 50%,#fbdcea);}
+:where(.home) .route h2{text-align:center;color:var(--purple);font-size:clamp(3.4rem,8.4vw,8rem)}
+:where(.home) .map{display:block;width:100%;max-width:1400px;height:auto;margin:clamp(24px,4vw,56px) auto 0;overflow:visible}
+:where(.home) .map.tall{display:none}
+:where(.home) .map text{font:400 58px var(--display);fill:var(--purple);text-anchor:middle}
+:where(.home) .map .dots{fill:none;stroke:var(--purple);stroke-width:11;stroke-linecap:round;stroke-dasharray:.1 24}
+:where(.home) .map .show{fill:none;stroke:#fff;stroke-width:40;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--go,1));transition:stroke-dashoffset .5s ease-out}
+:where(.home) .map .pin circle:first-child{fill:#fff}:where(.home) .map .pin circle:last-child{fill:var(--pink)}
+:where(.home) .map .city,:where(.home) .map .pin{transform-box:fill-box;transform-origin:50% 50%}
+.js :where(.home) .map .city,.js :where(.home) .map .pin{transform:scale(0) rotate(-14deg);transition:transform .7s cubic-bezier(.2,1.6,.4,1)}
+.js :where(.home) .map .on{transform:none}
+:where(.home) .next{position:relative;display:grid;place-items:center;width:min(100%,900px);height:clamp(230px,30vw,390px);margin:-10px auto 0}
+:where(.home) .next svg{position:absolute;height:100%;width:auto;max-width:100%;overflow:visible;animation:home-puff 2.6s ease-in-out infinite alternate}
+@keyframes home-puff{from{transform:scale(.95) rotate(-3deg)}to{transform:scale(1.04) rotate(3deg)}}
+:where(.home) .next .tape{--tape:#4a1085;color:#fff;font-size:clamp(1.9rem,5.4vw,4.8rem);position:relative;white-space:nowrap;padding:.42em .8em .5em}
+:where(.home) .route .btn{display:block;width:fit-content;margin:18px auto 0;font-size:clamp(1.125rem,1.5vw,1.4rem);padding:1.1em 2.4em}
+
+/* Video: the picture turns into the player when tapped */
+:where(.home) .watch{padding-block:clamp(56px,8svh,90px);background:#2b0a57;color:#fff;display:grid;justify-items:center;text-align:center;gap:clamp(24px,4svh,44px)}
+:where(.home) .watch h2{color:#ffd22e}
+:where(.home) .watch p{margin-top:10px;font-size:clamp(1.0625rem,1.5vw,1.4rem)}
+:where(.home) .film{position:relative;width:min(100%,104svh,1100px);aspect-ratio:16/9;rotate:-1.5deg;border:10px solid #fff;border-radius:24px;overflow:hidden;background:#000;transition:rotate .5s}
+:where(.home) .film:hover,:where(.home) .film.on{rotate:0deg}
+:where(.home) .film a,:where(.home) .film img,:where(.home) .film iframe{position:absolute;inset:0;display:block;width:100%;height:100%;border:0;object-fit:cover}
+:where(.home) .film span{position:absolute;left:50%;top:50%;width:clamp(76px,9vw,124px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:var(--pink);display:grid;place-items:center;animation:home-beat 1.6s ease-in-out infinite alternate}
+:where(.home) .film span svg{width:44%;fill:#fff;margin-left:8%}
+:where(.home) .reel{list-style:none;padding:0;width:min(100%,1100px);display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.4vw,34px)}
+:where(.home) .reel .film{width:100%;border-width:6px;border-radius:18px;rotate:1.5deg}
+:where(.home) .reel li:nth-child(even) .film{rotate:-1.5deg}
+:where(.home) .reel .film span{width:clamp(48px,5vw,68px)}
+:where(.home) .reel p{font-weight:700;font-size:1.0625rem;line-height:1.35}
+/* A place kept for a video that is not here yet */
+:where(.home) .film.soon{background:var(--c);border:5px dashed #fff}
+:where(.home) .film.soon span{background:#fff3;animation:none}
+
+@keyframes home-beat{to{scale:1.12}}
+
+/* Questions: doors that swing open, with the answer inside */
+:where(.home) .faq{background:#fff;overflow-x:clip}
+:where(.home) .faq h2{color:var(--purple)}
+:where(.home) .faq>p{margin-top:10px;font-weight:600}
+:where(.home) .cards{list-style:none;padding:0;margin-top:clamp(24px,4svh,44px);display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(22px,2.4vw,38px) clamp(20px,2.4vw,40px)}
+:where(.home) .cards li{position:relative}
+:where(.home) .cards li:has([aria-expanded=true]){z-index:2}
+:where(.home) .cards button{position:relative;display:block;width:100%;height:clamp(200px,31svh,280px);padding:0;border-radius:44px 44px 10px 10px;background:none!important;color:inherit;perspective:1300px}
+:where(.home) .cards button::after{content:"";position:absolute;left:-7px;right:-7px;bottom:-9px;height:10px;border-radius:5px;background:var(--ink)} /* doorstep */
+:where(.home) .cards span{position:absolute;inset:0;display:grid;place-items:center;border-radius:inherit;text-align:center;text-wrap:balance}
+:where(.home) .cards .a{padding:14px;border:7px solid var(--ink);background:radial-gradient(circle at 50% 45%,#fff 25%,#ffe9ad);color:var(--ink);font:600 clamp(1.0625rem,1.35vw,1.3rem)/1.4 var(--body)}
+:where(.home) .cards .a b{font-weight:inherit;opacity:0;transform:scale(.7);transition:opacity .2s,transform .5s cubic-bezier(.2,1.6,.4,1)}
+:where(.home) .cards [aria-expanded=true] .a b{opacity:1;transform:none;transition-delay:.3s}
+:where(.home) .cards .q{z-index:1;padding:14px 26px;background:var(--c);color:var(--on,#fff);font:400 clamp(1.7rem,2.4vw,2.6rem)/1.08 var(--display);transform-origin:0 50%;transition:transform .9s cubic-bezier(.35,1.25,.5,1),color .15s .15s}
+:where(.home) .cards .q::before{content:"";position:absolute;inset:13px;border:3px solid #fff5;border-radius:32px 32px 5px 5px} /* panel */
+:where(.home) .cards .q::after{content:"";position:absolute;right:21px;top:73%;width:20px;height:20px;border-radius:50%;background:var(--knob,#ffd22e);border:3px solid #2b0a57} /* knob */
+:where(.home) .cards button:hover .q{transform:rotateY(-16deg)}
+:where(.home) .cards [aria-expanded=true] .q,:where(.home) .cards button[aria-expanded=true]:hover .q{transform:rotateY(-97deg);color:transparent}
+
+/* Lock in the date: the calendar tears its way to the 15th */
+:where(.home) .lock{background:#ffd22e;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:clamp(36px,6vw,100px);min-height:100svh}
+:where(.home) .lock h2,:where(.home) .lock h3{color:var(--purple)}
+:where(.home) .lock h3{font-size:clamp(1.7rem,2.5vw,2.5rem);margin-top:clamp(16px,3svh,30px)}
+:where(.home) .lock p{font-weight:600;font-size:clamp(1.0625rem,1.5vw,1.4rem);line-height:1.5}
+:where(.home) .lock .btn{margin-top:clamp(22px,4svh,40px);background:var(--purple)}:where(.home) .lock .btn:hover{background:#2b0a57}
+:where(.home) .cal{position:relative;justify-self:center;width:min(100%,58svh,440px);aspect-ratio:.86;rotate:5deg}
+:where(.home) .cal div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 2px 0 #2b0a5726;color:var(--purple);text-align:center;font-weight:700;font-size:clamp(1.125rem,1.7vw,1.5rem)}
+:where(.home) .cal div::before{content:"February 2027";width:100%;padding:.8em 0;background:var(--pink);color:#fff}
+:where(.home) .cal b{flex:1;display:grid;place-items:center;font:400 clamp(9rem,min(19vw,32svh),16rem)/.8 var(--display)}
+:where(.home) .cal i{font-style:normal;padding-bottom:1.1em}
+:where(.home) .cal svg{position:absolute;left:8%;top:22%;width:84%;height:62%;overflow:visible;fill:none;stroke:var(--orange);stroke-width:5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+.js :where(.home) .cal svg{stroke-dashoffset:1;transition:stroke-dashoffset .9s 2.3s ease-in-out}
+.js :where(.home) .cal.go svg{stroke-dashoffset:0}
+:where(.home) .cal .old{transform-origin:20% 0;opacity:0}
+.js :where(.home) .cal .old{opacity:1;transition:transform .9s cubic-bezier(.5,0,.9,.6),opacity .25s;transition-delay:calc(var(--n)*.6s + .3s),calc(var(--n)*.6s + .95s)}
+.js :where(.home) .cal.go .old{transform:translate(-38%,95%) rotate(-48deg);opacity:0}
+
+/* How to reach: a metro, a train and a bus ride in */
+:where(.home) .reach{overflow:hidden;padding-top:clamp(90px,10vw,140px);background:linear-gradient(120deg,#c5d2fb,#ead7f7 50%,#fbdcea)}
+:where(.home) .reach h2{color:var(--purple)}
+:where(.home) .lane{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,5vw,80px);align-items:center;margin-top:clamp(34px,6svh,64px)}
+:where(.home) .lane h3{font-size:clamp(2rem,3.4vw,3.4rem);color:var(--purple)}
+:where(.home) .lane p{margin-top:6px;font-weight:600;font-size:clamp(1.0625rem,1.4vw,1.3rem)}
+:where(.home) .line{position:relative;list-style:none;padding:clamp(76px,8vw,112px) 0 0;display:grid;grid-template-columns:repeat(3,1fr)}
+:where(.home) .line::before{content:"";position:absolute;left:0;right:0;top:calc(clamp(76px,8vw,112px) + 11px);height:10px;border-radius:9px;background:var(--c)}
+:where(.home) .line li{position:relative;display:grid;justify-items:center;align-content:start;gap:8px;text-align:center;font-weight:600;line-height:1.3;text-wrap:balance;padding:0 4px}
+:where(.home) .line li::before{content:"";width:32px;height:32px;border-radius:50%;background:#fff;border:8px solid var(--c)}
+:where(.home) .line .here{font-weight:700}
+:where(.home) .line .here::before{background:var(--pink);border-color:#fff;box-shadow:0 0 0 4px var(--pink)}
+.js :where(.home) .go .here::before{animation:home-ping .5s 2.7s 3 alternate}
+@keyframes home-ping{to{scale:1.5}}
+:where(.home) .line .ride{position:absolute;left:var(--to);top:0;width:clamp(112px,13vw,190px);translate:-50% 0;margin:0}
+:where(.home) .line .ride::before{display:none}
+.js :where(.home) .ride{left:-30%;transition:left 2.7s cubic-bezier(.3,.1,.2,1)}
+.js :where(.home) .line.go .ride{left:var(--to)}
+:where(.home) .ride svg{display:block;width:100%;height:clamp(68px,7.2vw,102px);animation:home-rattle .35s ease-in-out 8 alternate}
+@keyframes home-rattle{to{transform:translateY(-3px)}}
+
+/* Sign up */
+:where(.home) .join{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:32px;background:#4a1085;color:#fff;padding-bottom:0}
+:where(.home) .join h2{font-size:clamp(3.2rem,7.4vw,7.4rem);color:#ffd22e}
+:where(.home) .join>div:first-child{padding-bottom:clamp(56px,8vw,110px)}
+:where(.home) .join p{margin:16px 0 28px;font-size:clamp(1.125rem,1.7vw,1.6rem)}
+:where(.home) .join .btn{font-size:clamp(1.125rem,1.5vw,1.4rem);padding:1.1em 2.2em}
+:where(.home) .pals{position:relative;display:flex;justify-content:center;align-self:end}
+:where(.home) .pals img{display:block;width:54%;height:auto;margin-bottom:-40px;animation:home-jump 1.5s ease-in-out infinite alternate}
+:where(.home) .pals .you{scale:-1 1;filter:brightness(0) invert(1);opacity:.28;margin-left:-6%;animation-delay:-.75s}
+:where(.home) .pals b{position:absolute;right:9%;top:48%;font:400 clamp(1.4rem,2.3vw,2.3rem)/1.05 var(--display);color:#fff;rotate:-6deg;text-align:center}
+
+/* Footer */
+:where(.home) footer{position:relative;z-index:3;padding:44px var(--pad) 40px;background:var(--ink);color:#e9defa;font-size:1rem;display:grid;grid-template-columns:1.2fr 1.2fr 1fr;gap:28px 40px}
+:where(.home) footer img{display:block;width:176px;height:auto;padding:12px 14px;border-radius:14px;background:#fff;margin-bottom:14px}
+:where(.home) footer nav{display:grid;grid-template-columns:1fr 1fr;gap:4px 20px;align-content:start}
+:where(.home) footer nav a{padding:8px 0;font-weight:600;text-decoration:none}:where(.home) footer nav a:hover{text-decoration:underline}
+:where(.home) footer small{grid-column:1/-1;font-size:.9375rem}
+
+.js :where(.home) .rise{opacity:0;transform:translateY(36px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.js :where(.home) .rise.seen{opacity:1;transform:none}
+
+@media(max-width:800px){
+  :where(.home){--torn:polygon(0.0% 14px,6.6% 5px,11.5% 12px,17.4% 2px,21.9% 12px,28.8% 3px,32.2% 15px,38.7% 3px,43.5% 15px,48.9% 6px,54.7% 13px,61.4% 6px,67.7% 16px,72.4% 2px,78.9% 12px,83.5% 3px,88.4% 13px,94.5% 6px,100.0% 14px,100% 100%,0 100%)}
+  :where(.home) .days{padding-top:150px}
+  :where(.home) .hero{grid-template-columns:1fr;align-items:start}
+  :where(.home) .side{order:-1;--tile:92px;padding:0}
+  :where(.home) .photo{width:100%}
+  :where(.home) .clock{width:calc(100% - 2*var(--pad));margin:4px 0 20px}
+  :where(.home) .clock b{font-size:3.3rem}
+  :where(.home) .words{padding:0 var(--pad) 32px;margin-top:-6px}
+
+  :where(.home) .logo{left:10px;width:31vw;max-width:150px}
+  :where(.home) .tag{font-size:clamp(2.7rem,13vw,3.6rem)}
+  :where(.home) .count{order:2}:where(.home) .words .btn{order:3;margin-top:26px}
+  :where(.home) .foot{display:contents}
+  :where(.home) .count{width:100%}
+  :where(.home) .low{display:block;padding-inline:0}
+  :where(.home) .meter{height:auto;z-index:3;padding:18px var(--pad) 14px;background:inherit;display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:18px}
+  :where(.home) .pct{font-size:clamp(2.7rem,13vw,3.6rem)}
+  :where(.home) .cell{height:38px;border-width:4px;border-radius:13px;padding:4px;margin:0 14px 0 0;width:auto}
+  :where(.home) .cell::after{right:-13px;width:6px}
+  :where(.home) .cell i{border-radius:6px}
+  :where(.home) .low h2{grid-column:1/3;font-size:clamp(1.8rem,8.4vw,2.4rem);margin-top:8px}
+  :where(.home) .chat{padding:9svh var(--pad) 20svh}
+  :where(.home) .msg{padding:14px 20px;border-radius:26px 26px 26px 6px}
+  :where(.home) .chat li:nth-child(even) .msg{border-radius:26px 26px 6px 26px}
+  .js :where(.home) .msg::before{left:20px}
+  :where(.home) .five{grid-template-columns:1fr;min-height:0;padding-block:64px 0;gap:36px}
+  :where(.home) .five h2{font-size:min(16.5vw,5rem)}
+  :where(.home) .five .tape{font-size:min(5.1vw,1.7rem)}
+  :where(.home) .five img{justify-self:center;height:auto;width:min(78%,320px);margin-bottom:-38px}
+  :where(.home) .guru{grid-template-columns:1fr;min-height:0;gap:28px}
+  :where(.home) .guru h2{font-size:min(14vw,4.4rem)}
+  :where(.home) .guru dt{font-size:2.5rem}
+  :where(.home) .film{border-width:6px;border-radius:16px}
+  :where(.home) .reel{gap:14px}:where(.home) .reel .film,:where(.home) .film.soon{border-width:3px;border-radius:12px}:where(.home) .reel .film span{width:34px}
+  :where(.home) .cards{grid-template-columns:1fr 1fr}
+  :where(.home) .cards button{height:214px}
+  :where(.home) .cards .a{padding:4px;border-width:5px;font-size:1rem;line-height:1.35}
+  :where(.home) .cards .q{padding:14px 20px;font-size:1.6rem}
+  :where(.home) .cards .q::before{inset:9px}:where(.home) .cards .q::after{right:14px;width:18px;height:18px}
+  :where(.home) .lock,:where(.home) .lane,:where(.home) .join,:where(.home) footer{grid-template-columns:1fr}
+  :where(.home) .lock{min-height:0}
+  :where(.home) .cal{width:min(78%,300px)}
+  :where(.home) .cal b{font-size:9.5rem}
+  :where(.home) .lane{gap:6px;margin-top:44px}
+  :where(.home) .pals b{font-size:1.4rem}
+  :where(.home) .map.wide{display:none}:where(.home) .map.tall{display:block}
+  :where(.home) .map text{font-size:62px}
+  :where(.home) .next{height:270px}
+  :where(.home) .next .tape{font-size:min(8vw,2.4rem)}
+  :where(.home) .trail{--r:84px}
+  :where(.home) .river path{stroke-width:4.5}
+  :where(.home) .boat{width:74px}
+  :where(.home) .stop,:where(.home) .stop:nth-child(odd){grid-template-columns:var(--r) 1fr;gap:20px}
+  :where(.home) .stop+.stop{margin-top:96px}
+  :where(.home) .dot{grid-column:1;box-shadow:0 0 0 6px #fff8}
+  :where(.home) .info,:where(.home) .stop:nth-child(odd) .info{grid-column:2;text-align:left}
+  :where(.home) .info h3{font-size:2.7rem}
+}
+@media(prefers-reduced-motion:reduce){
+  html:has(.home){scroll-behavior:auto}
+  :where(.home,.home *),:where(.home) *::before,:where(.home) *::after{animation:none!important;transition:none!important}
+  .js :where(.home) .rise{opacity:1;transform:none}
+}
+/* Register now! The button, and its copy (.reg-float) that follows the reader down the page */
+:where(.home) .btn.reg{display:inline-flex;align-items:center;justify-content:center;gap:.6em;padding:1.05em 1.7em;border:0;border-radius:999px;background:#c4126f;color:#fff;font:700 clamp(1.0625rem,1.25vw,1.2rem)/1 var(--font-montserrat),"Avenir Next",system-ui,sans-serif;white-space:nowrap;text-decoration:none;transition:background .2s,opacity .25s,visibility .25s}
+:where(.home) .btn.reg:hover{background:#a30d5b}
+:where(.home) .btn.reg svg{flex:none;margin:0;width:1.05em;height:1.05em;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+:where(.home) .btn.reg:hover svg{transform:translateX(3px)}
+:where(.home) .btn.reg.reg-float{position:fixed;z-index:22;right:20px;bottom:20px;margin:0;box-shadow:0 0 0 2px #fff,0 6px 18px #2b0a5740}
+:where(.home) .btn.reg.reg-float.away{opacity:0;visibility:hidden}
+@media(max-width:800px){:where(.home) .btn.reg.reg-float{right:12px;bottom:12px;padding:.95em 1.3em;font-size:1rem}}
+@media(prefers-reduced-motion:reduce){:where(.home) .btn.reg,:where(.home) .btn.reg svg{animation:none!important;transition:none!important}}
+:where(.home) .route .btn.reg{display:flex}
+:where(.home) .foot{margin-top:clamp(24px,4.5svh,44px)}
+@media(max-width:800px){
+  :where(.home) .words .btn.reg{display:none} /* the corner button is already on this screen */
+  :where(.home) footer{padding-bottom:112px} /* room for the floating button */
+}

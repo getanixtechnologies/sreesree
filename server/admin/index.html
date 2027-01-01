@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Vibes 2.0 admin</title>
+<link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Montserrat:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main id="login" class="login" hidden>
+  <form id="login-form" class="login-card">
+    <h1>Vibes 2.0 admin</h1>
+    <label>Email<input name="email" type="email" autocomplete="username" required></label>
+    <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+    <p class="error" id="login-error" role="alert"></p>
+    <button class="primary">Sign in</button>
+  </form>
+</main>
+
+<div id="panel" hidden>
+  <header class="bar">
+    <strong class="brand">Vibes 2.0</strong>
+    <span id="who"></span>
+    <button type="button" id="logout">Sign out</button>
+  </header>
+  <main class="page">
+    <div class="heading">
+      <div><h1>Registrations</h1><p id="summary"></p></div>
+      <div class="actions">
+        <button type="button" id="refresh">Refresh</button>
+        <a class="button primary" id="export" download>Export CSV</a>
+      </div>
+    </div>
+
+    <div class="tiles" id="tiles" role="group" aria-label="Filter by status"></div>
+
+    <form class="filters" id="filters">
+      <label class="search">Search<input name="q" type="search" placeholder="Name, phone, email, college or code" maxlength="120" autocomplete="off"></label>
+      <label>Type<select name="source"><option value="">All types</option><option value="online">Online</option><option value="spot">Spot</option></select></label>
+      <label>District<select name="district"><option value="">All districts</option></select></label>
+      <label>Gender<select name="gender"><option value="">All</option><option>Male</option><option>Female</option></select></label>
+      <label>From<input name="from" type="date"></label>
+      <label>To<input name="to" type="date"></label>
+      <label class="sort-small">Sort<select name="sorting">
+        <option value="created_at desc">Newest first</option><option value="created_at asc">Oldest first</option>
+        <option value="name asc">Name, A to Z</option><option value="name desc">Name, Z to A</option>
+        <option value="age asc">Youngest first</option><option value="age desc">Oldest person first</option>
+        <option value="district asc">District, A to Z</option><option value="district desc">District, Z to A</option>
+        <option value="source asc">Type, online first</option><option value="source desc">Type, spot first</option>
+        <option value="status asc">Status, A to Z</option><option value="status desc">Status, Z to A</option>
+      </select></label>
+      <button type="button" id="clear">Clear</button>
+    </form>
+
+    <p class="error" id="list-error" role="alert"></p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr id="head"></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p class="empty" id="empty" hidden></p>
+    </div>
+    <nav class="pager" id="pager" aria-label="Pages">
+      <button type="button" id="prev">Previous</button><span id="page-info" aria-live="polite"></span><button type="button" id="next">Next</button>
+    </nav>
+  </main>
+</div>
+
+<dialog id="detail" aria-labelledby="detail-name"></dialog>
+</body>
+</html>

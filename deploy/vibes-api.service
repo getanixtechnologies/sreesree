@@ -1,0 +1,22 @@
+[Unit]
+Description=Vibes 2.0 API and admin panel
+After=network-online.target postgresql.service
+Wants=network-online.target
+# Keep trying for ever, however often it fails
+StartLimitIntervalSec=0
+
+[Service]
+User=vibes
+WorkingDirectory=/opt/vibes/server
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/node src/index.js
+Restart=always
+RestartSec=2
+TimeoutStopSec=20
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+
+[Install]
+WantedBy=multi-user.target

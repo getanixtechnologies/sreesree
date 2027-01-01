@@ -1,0 +1,33 @@
+:where(.sub) .pledge{background:var(--pink);color:#fff;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:clamp(24px,4svh,44px);overflow:hidden}
+:where(.sub) .pledge>*{position:relative;z-index:1}
+:where(.sub) .pledge .back{align-self:flex-start}
+:where(.sub) .pledge .tape{margin:auto 0 clamp(16px,3.4svh,36px)}
+:where(.sub) .pledge h1 span{display:block;line-height:1.14}
+.js :where(.sub) .pledge h1 span{animation:promise-say .7s cubic-bezier(.2,1.6,.4,1) both;animation-delay:calc(var(--n)*.9s + .4s)}
+@keyframes promise-say{from{opacity:0;transform:scale(.4) rotate(-6deg)}}
+:where(.sub) .pledge p.day{margin-top:clamp(12px,2.6svh,26px);font-weight:700;font-size:clamp(1.0625rem,1.6vw,1.5rem)}
+:where(.sub) .pledge button{margin:clamp(18px,3.6svh,38px) 0 auto;background:var(--purple)}:where(.sub) .pledge button:hover{background:var(--ink)}
+:where(.sub) .heart{position:absolute!important;z-index:0!important;left:50%;top:52%;width:min(118vw,150svh);translate:-50% -50%;fill:#fff;opacity:.09;animation:promise-thump 1.3s ease-in-out infinite alternate}
+@keyframes promise-thump{to{transform:scale(1.07)}}
+:where(.sub) .heart.in{animation:promise-thump .22s ease-in-out infinite alternate}
+:where(.sub) .gifts{background:#ffe8d3;display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(36px,6vw,100px);align-items:center}
+:where(.sub) .gifts h2,:where(.sub) .gifts h3{color:var(--purple)}
+:where(.sub) .gifts img{display:block;width:min(66%,330px);height:auto;margin:26px auto 0;filter:drop-shadow(0 5px 9px #2b0a5738)}
+:where(.sub) .gifts ul{list-style:none;padding:0;display:grid;gap:18px}
+:where(.sub) .gifts li{display:flex;gap:20px;align-items:center;background:#fff;border-radius:26px;padding:20px 26px}
+:where(.sub) .gifts li svg{flex:none;width:58px;fill:var(--c);stroke:none}
+:where(.sub) .gifts li path{fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+.js :where(.sub) .gifts li path{stroke-dashoffset:1;transition:stroke-dashoffset .5s calc(var(--n)*.25s + .5s)}
+.js :where(.sub) .gifts li.go path{stroke-dashoffset:0}
+:where(.sub) .gifts .end{margin-top:30px}
+@media(max-width:800px){:where(.sub) .pledge h1{font-size:min(13vw,4.4rem)}:where(.sub) .gifts{grid-template-columns:1fr}:where(.sub) .gifts img{width:200px}}
+
+/* Register now! The button, and its copy (.reg-float) that follows the reader down the page */
+:where(.sub) .btn.reg{display:inline-flex;align-items:center;justify-content:center;gap:.6em;padding:1.05em 1.7em;border:0;border-radius:999px;background:#c4126f;color:#fff;font:700 clamp(1.0625rem,1.25vw,1.2rem)/1 var(--font-montserrat),"Avenir Next",system-ui,sans-serif;white-space:nowrap;text-decoration:none;transition:background .2s,opacity .25s,visibility .25s}
+:where(.sub) .btn.reg:hover{background:#a30d5b}
+:where(.sub) .btn.reg svg{flex:none;margin:0;width:1.05em;height:1.05em;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+:where(.sub) .btn.reg:hover svg{transform:translateX(3px)}
+:where(.sub) .btn.reg.reg-float{position:fixed;z-index:22;right:20px;bottom:20px;margin:0;box-shadow:0 0 0 2px #fff,0 6px 18px #2b0a5740}
+:where(.sub) .btn.reg.reg-float.away{opacity:0;visibility:hidden}
+@media(max-width:800px){:where(.sub) .btn.reg.reg-float{right:12px;bottom:12px;padding:.95em 1.3em;font-size:1rem}}
+@media(prefers-reduced-motion:reduce){:where(.sub) .btn.reg,:where(.sub) .btn.reg svg{animation:none!important;transition:none!important}}

@@ -1,0 +1,26 @@
+{
+  "name": "vibes-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Vibes 2.0 registration API and admin panel",
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js",
+    "db:setup": "node scripts/setup-db.js",
+    "admin:create": "node scripts/create-admin.js",
+    "test": "node --test",
+    "test:load": "node scripts/simulate-load.js"
+  },
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "pg": "^8.23.1"
+  }
+}
